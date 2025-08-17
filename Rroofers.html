@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blackline Roofing — Editorial Industrial</title>
+<meta name="description" content="Inspections, repairs, replacements, waterproofing. Precision roofing with editorial clarity and industrial rigor." />
+<meta name="color-scheme" content="dark light" />
+<style>
+  /* =====================
+     Reset / base
+  ====================== */
+  *,*::before,*::after{box-sizing:border-box}
+  html:focus-within{scroll-behavior:smooth}
+  body{margin:0;font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.6}
+  img,svg,video,canvas{display:block;max-width:100%}
+  input,button,textarea,select{font:inherit}
+  :root{
+    /* Palette */
+    --bg: #0b0b0c;
+    --ink: #ecebe7;
+    --ink-2:#c9c7c0;
+    --ink-3:#9b998f;
+    --rule:#2a2a2f;
+    --accent:#7b84ff;
+    --accent-2:#a7adff;
+
+    /* Sizing */
+    --maxw: 1160px;
+    --gutter: clamp(16px, 3vw, 28px);
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 96px;
+
+    /* Type scale */
+    --h1: clamp(36px, 6.5vw, 88px);
+    --h2: clamp(26px, 4.2vw, 44px);
+    --h3: clamp(18px, 2.4vw, 24px);
+    --lead: clamp(16px, 2.2vw, 20px);
+
+    /* Effects */
+    --focus: 0 0 0 3px rgba(123,132,255,0.35);
+    --ring: 0 0 0 6px rgba(123,132,255,0.15);
+
+    /* Grid */
+    --cols: 12;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f6f4; --ink:#0f0f12; --ink-2:#303038; --ink-3:#4c4c58; --rule:#dcdcdc; }
+  }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    text-rendering: optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw); margin:auto; padding:0 var(--gutter)}
+  .grid{display:grid; gap:var(--gutter); grid-template-columns: repeat(var(--cols), 1fr)}
+  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+  @media (max-width: 920px){ .col-3,.col-4,.col-6,.col-8{grid-column:span 12} }
+
+  h1,h2,h3{margin:0 0 var(--space-3); letter-spacing:.5px}
+  h1{font-weight:800; font-stretch: 105%; font-size: var(--h1); line-height: 1.05}
+  h2{font-weight:800; font-size: var(--h2); line-height: 1.15}
+  h3{font-weight:800; font-size: var(--h3)}
+  p.lead{font-family: Georgia, "Times New Roman", serif; font-size: var(--lead); color: var(--ink-2); max-width: 68ch}
+  p{margin:0 0 var(--space-4); color:var(--ink-2)}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .rule{border-top:1px solid var(--rule)}
+  .muted{color:var(--ink-3)}
+  .k{letter-spacing:.18em; text-transform:uppercase; font-size:12px; color:var(--ink-3)}
+
+  /* =====================
+     Navigation + progress
+  ====================== */
+  .topbar{
+    position:sticky; top:0; z-index:50; background:rgba(0,0,0,0.35);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+  .mark{display:flex; gap:10px; align-items:center; font-weight:900; letter-spacing:.08em}
+  .mark i{display:inline-block; width:16px; height:16px; background:conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent)); mask:radial-gradient(circle at 50% 50%, transparent 38%, #000 40%); border-radius:2px}
+  .menu{display:flex; gap:18px; flex-wrap:wrap}
+  .menu a{color:var(--ink); padding:6px 10px; border:1px solid transparent}
+  .menu a:hover{border-color:var(--rule); text-decoration:none}
+  .progress{height:2px; background:linear-gradient(90deg, var(--accent), transparent); width:0%}
+
+  /* =====================
+     Sections
+  ====================== */
+  section{position:relative; padding: var(--space-8) 0}
+  section .intro{display:grid; grid-template-columns: 1fr 2fr; gap: var(--gutter); align-items:end}
+  @media (max-width: 920px){ section .intro{grid-template-columns: 1fr} }
+  section .num{
+    font-size: clamp(48px, 9vw, 120px);
+    line-height: .9;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--rule);
+    text-stroke: 1px var(--rule);
+  }
+
+  /* =====================
+     Components
+  ====================== */
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:10px 16px; border:1px solid var(--accent); color:var(--accent); font-weight:800; letter-spacing:.02em;
+    background:transparent; transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .cta:hover{background:var(--accent); color:var(--bg); text-decoration:none; transform:translateY(-2px); box-shadow:var(--ring)}
+  .cta.secondary{border-color:var(--rule); color:var(--ink-2)}
+  .pill{display:inline-block; padding:6px 10px; border:1px solid var(--rule); font-weight:700}
+
+  .card{
+    padding: clamp(16px, 2.5vw, 24px);
+    border:1px solid var(--rule);
+    background:linear-gradient(0deg, rgba(255,255,255,0.02), transparent);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--accent)}
+
+  .list{
+    display:grid; gap: var(--space-3);
+    list-style:none; padding:0; margin:0;
+  }
+  .list li{display:flex; gap:10px}
+  .list b{min-width:120px; color:var(--ink); font-weight:800}
+
+  /* Accent stripe divider */
+  .stripe{height:8px; background:
+      repeating-linear-gradient(135deg, var(--accent) 0 16px, transparent 16px 32px);
+    opacity:.35; margin: var(--space-7) 0 var(--space-6)}
+
+  /* =====================
+     Services matrix
+  ====================== */
+  .svc{display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter)}
+  @media (max-width: 920px){ .svc{grid-template-columns:1fr} }
+  .svc .item{position:relative; padding-top:16px}
+  .svc .item h3{display:flex; align-items:center; gap:10px}
+  .svc .item h3::before{
+    content:""; width:18px; height:18px; border:2px solid var(--accent); display:inline-block
+  }
+  .meta{font-size:13px; color:var(--ink-3); margin-top:6px}
+
+  /* =====================
+     Projects (case studies)
+  ====================== */
+  .project{display:grid; grid-template-columns: 1.1fr .9fr; gap: var(--gutter); padding: var(--space-5); border:1px solid var(--rule)}
+  .project .facts{display:grid; gap:8px}
+  .stat{display:flex; justify-content:space-between; border-top:1px dashed var(--rule); padding-top:8px; font-size:14px; color:var(--ink-2)}
+
+  @media (max-width: 920px){ .project{grid-template-columns:1fr} }
+
+  /* =====================
+     Method steps
+  ====================== */
+  .steps{display:grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter)}
+  @media (max-width: 920px){ .steps{grid-template-columns:1fr 1fr} }
+  .step{position:relative; padding:20px; border:1px solid var(--rule)}
+  .step .badge{
+    position:absolute; top: -12px; left: -12px; background: var(--bg); border:1px solid var(--accent); color:var(--accent);
+    font-weight:900; padding:4px 8px; letter-spacing:.06em
+  }
+
+  /* =====================
+     Guarantees band
+  ====================== */
+  .band{display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter)}
+  @media (max-width: 920px){ .band{grid-template-columns:1fr} }
+  .badge{
+    padding:16px; text-align:center; border:1px solid var(--rule); font-weight:900; letter-spacing:.08em
+  }
+
+  /* =====================
+     Contact form
+  ====================== */
+  form{display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter)}
+  .span-6{grid-column:span 6}.span-12{grid-column:span 12}
+  @media (max-width: 920px){ .span-6{grid-column:span 12} }
+
+  .field{display:grid; gap:8px}
+  label{font-weight:800; letter-spacing:.02em}
+  input,select,textarea{
+    width:100%; padding:12px 14px; color:var(--ink);
+    background:transparent; border:1px solid var(--rule); outline:none;
+    transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  input::placeholder,textarea::placeholder{color:var(--ink-3)}
+  textarea{min-height:120px; resize:vertical}
+  input:focus,select:focus,textarea:focus{box-shadow:var(--focus); border-color:var(--accent)}
+  .help{font-size:13px; color:var(--ink-3)}
+  .error{color:#ff7a7a; font-size:13px; display:none}
+  .fixed-cta{
+    position:fixed; right:16px; bottom:16px; z-index:60;
+  }
+
+  /* =====================
+     Motion / reveal
+  ====================== */
+  .reveal{opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html:focus-within{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    .cta,.card{transition:none}
+  }
+
+  /* =====================
+     Focus styles
+  ====================== */
+  :focus-visible{outline:none; box-shadow:var(--focus)}
+
+  /* =====================
+     Print
+  ====================== */
+  @media print{
+    .topbar,.fixed-cta,.progress,.stripe{display:none!important}
+    body{background:#fff; color:#000}
+    a{color:#000; text-decoration:underline}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+  <noscript><div class="wrap" style="padding:10px 0"><div class="pill">Note</div> JavaScript is disabled; interactive reveals are off, but all content is available.</div></noscript>
+
+  <!-- Top navigation + progress -->
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="mark" aria-label="Brand">
+        <i aria-hidden="true"></i> <span>BLACKLINE ROOFING</span>
+      </div>
+      <nav class="menu" aria-label="Primary">
+        <a href="#hero">Home</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#cases">Case studies</a>
+        <a href="#method">Method</a>
+        <a href="#guarantees">Guarantees</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </div>
+
+  <!-- 1. Hero -->
+  <section id="hero" aria-label="Hero">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="k">Roofing, waterproofing, drainage</div>
+          <div class="num" aria-hidden="true">01</div>
+        </div>
+        <div>
+          <h1>Industrial strength. Editorial finish.</h1>
+          <p class="lead">Roofs that don’t just hold the line — they draw it in ink. Inspections, repairs, replacements, and flat‑roof waterproofing executed with ruthless clarity.</p>
+          <div style="display:flex; gap:12px; margin-top:16px">
+            <a href="#contact" class="cta">Book inspection</a>
+            <a href="#capabilities" class="cta secondary">See capabilities</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stripe" aria-hidden="true"></div>
+
+      <div class="grid">
+        <div class="col-4">
+          <div class="pill">24–48h site visits</div>
+        </div>
+        <div class="col-4">
+          <div class="pill">Warranty on workmanship</div>
+        </div>
+        <div class="col-4">
+          <div class="pill">Safety-first crews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Capabilities -->
+  <section id="capabilities" aria-label="Capabilities">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="k">Services</div>
+          <div class="num" aria-hidden="true">02</div>
+        </div>
+        <div>
+          <h2>Coverage from ridge to parapet.</h2>
+          <p class="lead">Every service is scoped to standards and climate realities — no guesswork, no shortcuts, no post‑storm apologies.</p>
+        </div>
+      </div>
+
+      <div class="svc" style="margin-top: var(--space-6)">
+        <article class="item card reveal">
+          <h3>Roof inspections</h3>
+          <p>Structure, ventilation, membrane, flashing, penetrations. Prioritized findings with remedial options.</p>
+          <div class="meta">Site visit within 48h</div>
+        </article>
+        <article class="item card reveal">
+          <h3>Leak repairs</h3>
+          <p>Tiles, metal panels, skylights, chimneys. Source, isolate, fix — with photos and proof.</p>
+          <div class="meta">Emergency call‑outs available</div>
+        </article>
+        <article class="item card reveal">
+          <h3>Roof replacement</h3>
+          <p>Tear‑offs or overlays; underlay, insulation, and flashings to spec. Clean lines, clean site.</p>
+          <div class="meta">Warranty‑backed installs</div>
+        </article>
+        <article class="item card reveal">
+          <h3>Flat roof waterproofing</h3>
+          <p>Torch‑on, liquid, or EPDM — selected for substrate and temperature window.</p>
+          <div class="meta">Thermal discipline enforced</div>
+        </article>
+        <article class="item card reveal">
+          <h3>Gutters & drainage</h3>
+          <p>Seamless runs, repairs, guards, and downpipe optimization to stop overflow events.</p>
+          <div class="meta">Aluminium or PVC</div>
+        </article>
+        <article class="item card reveal">
+          <h3>Maintenance plans</h3>
+          <p>Seasonal checks, debris clearing, preventative reseals — longevity by design.</p>
+          <div class="meta">Quarterly / biannual</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Case studies -->
+  <section id="cases" aria-label="Case studies">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="k">Projects</div>
+          <div class="num" aria-hidden="true">03</div>
+        </div>
+        <div>
+          <h2>Outcomes you can measure.</h2>
+          <p class="lead">Story, scope, and the after — distilled into facts that matter.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top: var(--space-6); gap: calc(var(--gutter) + 4px)">
+        <article class="col-12 project reveal" aria-label="Commercial flat roof membrane">
+          <div>
+            <h3>Commercial flat roof — membrane</h3>
+            <p>Substrate prep, slope correction, torch‑on with parapet detail. QA at each seam, infrared check at dawn.</p>
+            <div class="facts">
+              <div class="stat"><span>Ingress incidents</span><span>0 in 18 months</span></div>
+              <div class="stat"><span>Drainage capacity</span><span>+22%</span></div>
+              <div class="stat"><span>Thermal bridging</span><span>Mitigated</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <b>What changed</b>
+              <ul class="list" style="margin-top:10px">
+                <li><b>Detailing:</b> Parapet, outlets, terminations re‑done to spec</li>
+                <li><b>Verification:</b> Infrared and flood test sign‑off</li>
+                <li><b>Documentation:</b> Daily photos + handover pack</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 project reveal" aria-label="Residential pitched tile">
+          <div>
+            <h3>Residential pitched tile — re‑roof</h3>
+            <p>Strip & relay, breathable underlay, ridge ventilation, new flashings in baked enamel.</p>
+            <div class="facts">
+              <div class="stat"><span>Ventilation delta‑T</span><span>−6°C attic avg</span></div>
+              <div class="stat"><span>Noise reduction</span><span>Noticeable</span></div>
+              <div class="stat"><span>Warranty</span><span>10‑year workmanship</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <b>What changed</b>
+              <ul class="list" style="margin-top:10px">
+                <li><b>Airflow:</b> Ridge and soffit balanced</li>
+                <li><b>Flashings:</b> Profile‑matched, sealed to spec</li>
+                <li><b>Safety:</b> Perimeter protection & tarps</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Method -->
+  <section id="method" aria-label="Method">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="k">Process</div>
+          <div class="num" aria-hidden="true">04</div>
+        </div>
+        <div>
+          <h2>From call to clean sweep.</h2>
+          <p class="lead">Clarity at each step keeps projects predictable and sites immaculate.</p>
+        </div>
+      </div>
+
+      <div class="steps" style="margin-top: var(--space-6)">
+        <div class="step card reveal">
+          <span class="badge">1</span>
+          <h3>Assess</h3>
+          <p>Structure, substrate, ventilation, moisture. Findings prioritized with options.</p>
+        </div>
+        <div class="step card reveal">
+          <span class="badge">2</span>
+          <h3>Quote</h3>
+          <p>Fixed scope, materials listed, timelines, warranty terms — fully transparent.</p>
+        </div>
+        <div class="step card reveal">
+          <span class="badge">3</span>
+          <h3>Prepare</h3>
+          <p>Protection, access, safety setups. Landscapes and interiors safeguarded.</p>
+        </div>
+        <div class="step card reveal">
+          <span class="badge">4</span>
+          <h3>Build & QA</h3>
+          <p>Installed to spec, checked at each stage, with photo updates daily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Guarantees -->
+  <section id="guarantees" aria-label="Guarantees">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="k">Assurance</div>
+          <div class="num" aria-hidden="true">05</div>
+        </div>
+        <div>
+          <h2>What we stand behind.</h2>
+          <p class="lead">If it carries our name, it carries our word.</p>
+        </div>
+      </div>
+
+      <div class="band" style="margin-top: var(--space-6)">
+        <div class="badge reveal">WORKMANSHIP WARRANTY</div>
+        <div class="badge reveal">SAFETY-FIRST CREWS</div>
+        <div class="badge reveal">SITE LEFT IMMACULATE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact -->
+  <section id="contact" aria-label="Contact">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="k">Contact</div>
+          <div class="num" aria-hidden="true">06</div>
+        </div>
+        <div>
+          <h2>Tell us what’s happening up there.</h2>
+          <p class="lead">A few details help us prep the right crew and materials.</p>
+        </div>
+      </div>
+
+      <form id="quote" class="reveal" novalidate aria-describedby="form-note" style="margin-top: var(--space-6)">
+        <p id="form-note" class="help">We respond within one business day.</p>
+
+        <div class="field span-6">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g., Alex Smith" required />
+          <span class="error" id="err-name">Please enter your name.</span>
+        </div>
+
+        <div class="field span-6">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g., +267 71 234 567" required />
+          <span class="error" id="err-phone">Please enter a valid phone.</span>
+        </div>
+
+        <div class="field span-6">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+          <span class="error" id="err-email">Please enter a valid email.</span>
+        </div>
+
+        <div class="field span-6">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Roof inspection</option>
+            <option>Leak repair</option>
+            <option>Roof replacement</option>
+            <option>Waterproofing</option>
+            <option>Gutters & drainage</option>
+            <option>Maintenance plan</option>
+          </select>
+          <span class="error" id="err-service">Please choose a service.</span>
+        </div>
+
+        <div class="field span-12">
+          <label for="message">Project details</label>
+          <textarea id="message" name="message" placeholder="Roof type, issues noticed, timelines, general area..."></textarea>
+        </div>
+
+        <div class="span-12" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+          <button type="submit" class="cta">Send request</button>
+          <span id="status" class="help" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Fixed CTA -->
+  <div class="fixed-cta">
+    <a href="#contact" class="cta">Book inspection</a>
+  </div>
+
+  <footer class="rule" role="contentinfo" style="padding: var(--space-6) 0; margin-top: var(--space-7)">
+    <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">
+      <div class="muted">© <span id="year"></span> Blackline Roofing</div>
+      <div><a href="#hero" class="cta secondary" aria-label="Back to top">Top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+    }, {threshold:.15}) : null;
+    document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+
+    // Progress bar
+    const progress = document.getElementById('progress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+      progress.style.width = (scrolled * 100).toFixed(2) + '%';
+    };
+    document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+    // Form validation (lightweight, accessible)
+    const form = document.getElementById('quote');
+    const status = document.getElementById('status');
+    const fields = {
+      name: document.getElementById('name'),
+      phone: document.getElementById('phone'),
+      email: document.getElementById('email'),
+      service: document.getElementById('service'),
+    };
+    const errors = {
+      name: document.getElementById('err-name'),
+      phone: document.getElementById('err-phone'),
+      email: document.getElementById('err-email'),
+      service: document.getElementById('err-service'),
+    };
+
+    const showErr = (key, show) => { if(!errors[key]) return; errors[key].style.display = show ? 'block' : 'none'; };
+    const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      let ok = true;
+      if(!fields.name.value.trim()){ showErr('name', true); ok=false; } else showErr('name', false);
+      if(!fields.phone.value.trim()){ showErr('phone', true); ok=false; } else showErr('phone', false);
+      if(fields.email.value.trim() && !isEmail(fields.email.value.trim())){ showErr('email', true); ok=false; } else showErr('email', false);
+      if(!fields.service.value){ showErr('service', true); ok=false; } else showErr('service', false);
+
+      if(!ok){ status.textContent = 'Please correct the highlighted fields.'; return; }
+      status.textContent = 'Sending...';
+      setTimeout(()=>{ status.textContent = 'Thanks — your request has been received.'; form.reset(); }, 900);
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
